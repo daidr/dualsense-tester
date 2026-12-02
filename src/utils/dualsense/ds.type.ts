@@ -445,4 +445,6 @@ export const DualSenseColorMap: Record<string, string> = {
   'ZB': 'icon_blue_limited_edition',
   'ZC': 'astro_bot_joyful',
   'ZE': 'genshin_impact',
+  'ZF': '007_first_light',
+  'ZI': 'gta_vi_white',
 }
