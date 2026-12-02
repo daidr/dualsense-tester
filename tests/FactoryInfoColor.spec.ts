@@ -81,7 +81,7 @@ async function readColor(serialNumber: string, locale = 'en-US') {
   }
 }
 
-// Each row is an independent controller reported in the linked issue.
+// Each row represents an independent report; the new fixtures use synthetic serials.
 const confirmedSamples: [string, string, string][] = [
   // https://github.com/daidr/dualsense-tester/issues/180
   ['F65C1338F10541822', 'Techno Red', '泰克诺红'],
@@ -91,6 +91,14 @@ const confirmedSamples: [string, string, string][] = [
   ['E54BZ529V10257055', 'Monster Hunter Wilds', '怪物猎人荒野'],
   // https://github.com/daidr/dualsense-tester/issues/213 (#214 repeats this serial).
   ['E54CZ529V10310775', 'Monster Hunter Wilds', '怪物猎人荒野'],
+  // https://github.com/daidr/dualsense-tester/issues/241
+  ['T001ZF00000000001', '007 First Light Limited Edition', '《007 初露锋芒》限定版'],
+  // https://github.com/daidr/dualsense-tester/issues/248
+  ['T002ZF00000000002', '007 First Light Limited Edition', '《007 初露锋芒》限定版'],
+  // https://github.com/daidr/dualsense-tester/issues/252
+  ['T003ZI00000000003', 'Grand Theft Auto VI White Limited Edition', '《侠盗猎车手VI》白色限定版'],
+  // https://github.com/daidr/dualsense-tester/issues/255
+  ['T004ZI00000000004', 'Grand Theft Auto VI White Limited Edition', '《侠盗猎车手VI》白色限定版'],
 ]
 
 describe.each(['en-US', 'zh-CN', 'de-DE'])('Factory Info colors in %s', (locale) => {
@@ -112,6 +120,8 @@ describe('Factory Info color boundaries', () => {
     'E556ZADK310288722', // #193 has only one independent ZA sample.
     'F65C1438F10524318', // Synthetic neighboring code 14 has no evidence.
     'E54BZ829V10257055', // Synthetic neighboring code Z8 has no evidence.
+    'T005ZH00000000005', // GTA VI Black is not part of this fix.
+    'T006ZJ00000000006', // #254 does not confirm the exact edition.
   ])('keeps unconfirmed code in %s unknown', async (serial) => {
     expect(await readColor(serial)).toBe('Unknown')
   })
